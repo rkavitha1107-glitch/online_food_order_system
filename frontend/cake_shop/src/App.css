@@ -1,0 +1,84 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+  background: linear-gradient(135deg, rgba(255, 214, 224, 0.7) 0%, rgba(255, 224, 236, 0.7) 100%), url('https://img.freepik.com/free-ai-image/ai-generated-cake-picture_57312034.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-decor {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-container {
+  background: #fff;
+  border-radius: 2rem;
+  box-shadow: 0 4px 32px #e52e7112;
+  max-width: 1100px;
+  margin: 2.5rem auto 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #e52e71;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.embossed-text {
+  font-family: 'Luckiest Guy', cursive, 'Segoe UI', Arial, sans-serif;
+  font-size: 3.2rem;
+  color: #fff;
+  text-shadow: 3px 3px 0 #ff7eb9, 6px 6px 0 #e52e71, 0 2px 12px #e52e7133;
+  letter-spacing: 2px;
+  margin-bottom: 1.2rem;
+}
+
+.floating-donut {
+  position: absolute;
+  top: -80px;
+  left: 40px;
+  width: 220px;
+  z-index: 10;
+  filter: drop-shadow(0 8px 32px #e52e7180);
+  animation: floatDonut 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatDonut {
+  0% { transform: translateY(0) rotate(-8deg); }
+  100% { transform: translateY(30px) rotate(8deg); }
+}
+
+.splash-bg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  z-index: 1;
+  opacity: 0.7;
+  pointer-events: none;
+}

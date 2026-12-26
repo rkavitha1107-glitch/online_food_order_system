@@ -1,0 +1,227 @@
+/* Modern Navbar Styles - Cake Shop Compatible */
+.modern-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 100%);
+  backdrop-filter: blur(7px) saturate(1.1);
+  box-shadow: 0 2px 16px rgba(162,89,31,0.10);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  color: #222;
+  transition: background 0.3s, color 0.3s;
+  z-index: 1000;
+  font-family: 'Montserrat', 'Poppins', 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+  font-size: 0.97rem;
+  min-height: 60px;
+}
+
+.modern-navbar.scrolled {
+  background: #111;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.modern-navbar.scrolled .nav-btn,
+.modern-navbar.scrolled .navbar-logo,
+.modern-navbar.scrolled .navbar-cart {
+  color: #fff;
+}
+
+.modern-navbar .nav-btn,
+.modern-navbar .navbar-logo,
+.modern-navbar .navbar-cart {
+  color: inherit;
+  transition: color 0.3s;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #a2591f;
+  letter-spacing: 1px;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #a2591f;
+  letter-spacing: 1px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  margin: 0 2rem;
+}
+
+.navbar-auth {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: #a2591f;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.5rem 0.8rem;
+  border-radius: 7px;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: rgba(162,89,31,0.08);
+  color: #fff;
+  box-shadow: 0 2px 8px #a2591f22;
+}
+
+.auth-btn {
+  background: rgba(162,89,31,0.05);
+  border: 1px solid rgba(162,89,31,0.2);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.auth-btn:hover {
+  background: rgba(162,89,31,0.15);
+  border-color: rgba(162,89,31,0.4);
+  color: #a2591f;
+}
+
+.navbar-cart {
+  color: #a2591f;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.18s;
+  flex-shrink: 0;
+  padding: 0.5rem;
+  margin-left: 1rem;
+}
+
+.navbar-cart:hover {
+  color: #fff;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .modern-navbar {
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .navbar-links {
+    gap: 1rem;
+    margin: 0 1rem;
+  }
+  
+  .navbar-auth {
+    gap: 0.6rem;
+    margin-left: 0.5rem;
+  }
+  
+  .nav-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  
+  .auth-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .modern-navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+    min-height: auto;
+  }
+  
+  .navbar-logo {
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .navbar-links {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    width: 100%;
+  }
+  
+  .navbar-auth {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    width: 100%;
+  }
+  
+  .nav-btn {
+    justify-content: center;
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 0.95rem;
+  }
+  
+  .auth-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .navbar-cart {
+    align-self: center;
+    margin: 0.5rem 0 0 0;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .modern-navbar {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .navbar-links {
+    gap: 0.4rem;
+  }
+  
+  .navbar-auth {
+    gap: 0.3rem;
+  }
+  
+  .nav-btn {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .auth-btn {
+    padding: 0.4rem;
+    font-size: 0.85rem;
+  }
+} 

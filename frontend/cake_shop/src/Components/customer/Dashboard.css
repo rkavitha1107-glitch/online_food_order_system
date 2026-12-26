@@ -1,0 +1,128 @@
+.dashboard-bg {
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: linear-gradient(120deg, rgba(247,247,250,0.85) 60%, rgba(163, 148, 255, 0.7) 100%), url('../../assets/high-angle-delicious-chocolate-cake-concept (1).jpg') center/cover no-repeat;
+  overflow-x: hidden;
+  transition: background-position 0.3s cubic-bezier(.4,0,.2,1);
+  will-change: background-position;
+}
+.dashboard-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.3) 60%, rgba(162,89,255,0.2) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.dashboard-main {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 2.5rem auto 0 auto;
+  padding: 0 3rem;
+  overflow: auto;
+  perspective: 1200px;
+}
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.dashboard-title {
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #3d246c;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 16px rgba(162,89,255,0.08);
+}
+.see-all-btn {
+  color: #a259ff;
+  font-weight: 500;
+  text-decoration: none;
+  background: rgba(255,255,255,0.7);
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  box-shadow: 0 2px 8px rgba(162,89,255,0.08);
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  font-size: 1.1rem;
+}
+.see-all-btn:hover {
+  background: #a259ff;
+  color: #fff;
+  transform: translateY(-2px) scale(1.05);
+}
+.dashboard-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+}
+.dashboard-card {
+  background: rgba(255,255,255,0.6);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s;
+  cursor: pointer;
+  min-width: 280px;
+  max-width: 340px;
+  width: 320px;
+  height: 420px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Animation for entrance */
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  animation: cardPopIn 0.8s cubic-bezier(.4,0,.2,1) forwards;
+  animation-delay: calc(var(--card-idx, 0) * 0.08s);
+}
+.dashboard-card:hover {
+  /* 3D tilt handled by JS, but add a pop effect */
+  box-shadow: 0 24px 48px 0 rgba(162,89,255,0.22);
+  z-index: 2;
+  filter: brightness(1.05) saturate(1.1);
+  transition: box-shadow 0.3s, filter 0.3s, transform 0.3s;
+}
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  80% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes cardPopIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1.08); }
+}
+.fade-in { animation: fadeIn 1s cubic-bezier(.4,0,.2,1) both; }
+.pop-in { animation: popIn 0.8s cubic-bezier(.4,0,.2,1) both; }
+.slide-in { animation: slideIn 1s cubic-bezier(.4,0,.2,1) both; }
+.card-fade-in { animation: cardFadeIn 0.8s cubic-bezier(.4,0,.2,1) both; }
+/* Responsive */
+@media (max-width: 900px) {
+  .dashboard-main { padding: 0 0.5rem; }
+  .dashboard-cards { gap: 1.2rem; }
+  .dashboard-card { min-width: 90vw; max-width: 98vw; width: 98vw; height: auto; }
+}
+@media (max-width: 600px) {
+  .dashboard-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .dashboard-title { font-size: 2rem; }
+  .dashboard-card { min-width: 98vw; max-width: 99vw; width: 99vw; height: auto; }
+} 

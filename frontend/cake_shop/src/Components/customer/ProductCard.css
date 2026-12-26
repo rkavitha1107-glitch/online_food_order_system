@@ -1,0 +1,104 @@
+.product-card {
+  background: #f7f7fa;
+  border-radius: 18px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(.4,0,.2,1), box-shadow 0.28s, filter 0.28s;
+  margin: 0.5rem auto;
+  min-width: 180px;
+  max-width: 220px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.92) translateY(30px);
+  animation: productCardPopIn 0.7s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+@keyframes productCardPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(30px);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.product-card:hover {
+  box-shadow: 0 24px 56px 0 rgba(162,89,255,0.22), 0 2px 8px rgba(0,0,0,0.04);
+  filter: brightness(1.09) saturate(1.15);
+  transform: scale(1.13) translateY(-10px) rotateZ(-1deg);
+  transition: transform 0.22s cubic-bezier(.4,0,.2,1), box-shadow 0.22s, filter 0.22s;
+  z-index: 2;
+}
+
+.product-card:active {
+  transform: scale(0.98) translateY(2px);
+  filter: brightness(0.98);
+}
+.product-card-img-wrapper {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 1.2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-card-name {
+  font-weight: bold;
+  font-size: 1.45rem;
+  margin-bottom: 0.5rem;
+  color: #3d246c;
+}
+.product-card-price {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+.product-card-status {
+  font-size: 1rem;
+  color: #fff;
+  background: #ff6f61;
+  border-radius: 8px;
+  padding: 0.22rem 0.8rem;
+  margin-bottom: 0.6rem;
+  display: inline-block;
+}
+.product-card-delivery {
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 0.6rem;
+}
+.product-card-btn {
+  background: #fff;
+  border: 1.5px solid #eee;
+  border-radius: 10px;
+  padding: 0.6rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.3rem;
+  transition: background 0.2s, color 0.2s;
+  color: #a259ff;
+  font-size: 1.15rem;
+}
+.product-card-btn:hover {
+  background: #a259ff;
+  color: #fff;
+} 
